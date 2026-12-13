@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body{background:#f7f5eb;color:#172e50;font:17px/1.5 system-ui;margin:auto;width:min(92%,740px);padding-bottom:40px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{margin:24px 0 42px}
+strong,h1,h2{font-family:Georgia,serif;letter-spacing:-.04em}
+strong{font-size:clamp(25px,5vw,36px)}
+span{color:#eb5939}
+h1{font-size:clamp(38px,7vw,56px);line-height:1.08;margin:14px 0}
+h2{font-size:32px;margin:12px 0}
+p{margin:10px 0 20px}
+small{font:bold 12px monospace;letter-spacing:.11em;text-transform:uppercase}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #cbd2d9;border-radius:12px;padding:14px;width:100%}
+button{cursor:pointer;font-weight:600;touch-action:manipulation}
+button:hover:enabled{border-color:#164ad5;background:#eff4ff;color:#143fc6}
+button:disabled{opacity:.55;cursor:default}
+header button,.row button,#close{background:transparent;border:none;width:auto;font-size:15px;padding:10px}
+.hero,section,dialog{padding:clamp(20px,5vw,40px);border-radius:24px;background:white;border:1px solid #deddd3}
+.hero,.primary{background:#204bcc;color:white;border:0}
+.hero{position:relative;overflow:hidden;margin-bottom:22px}
+.hero p{margin-bottom:0}
+.hero:after{content:'✳';position:absolute;right:-34px;bottom:-88px;font:240px Arial;color:#ff835f;transform:rotate(12deg)}
+.hero>*{position:relative;z-index:1;max-width:79%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.mode{text-align:left;padding:20px;font:bold 25px Georgia}
+.mode em{display:block;font:15px/1.4 system-ui;color:#526078;margin-top:8px}
+.mode small{display:block;color:#204bcc;margin-bottom:12px}
+select{margin-top:6px}
+progress{width:100%;accent-color:#204bcc;margin:8px 0 20px;height:10px}
+section{text-align:center}
+input{margin:16px 0}
+.good,.bad{border-radius:12px;padding:14px;margin:16px 0}
+.good{background:#d6f5e4;color:#125737}.bad{background:#ffe5da;color:#872e17}
+dialog{width:min(94%,500px);color:inherit}
+dialog::backdrop{background:#13284977}
+#close{float:right}
+@media(max-width:550px){header{margin:14px 0 24px}.mode{padding:14px;font-size:21px}.hero:after{font-size:135px;bottom:-40px}.grid{gap:8px}.hero>*{max-width:84%}}
