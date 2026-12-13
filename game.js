@@ -14,12 +14,13 @@ const shuffle=a=>{
 const norm=s=>s.toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?]/g,'').replace(/[’']/g,"'").trim().replace(/\s+/g,' ')
 function home(){
  window.speechSynthesis?.cancel()
- game.innerHTML=`<div class="hero"><small>French practice · A1–A2</small><h1 lang="fr">On y va ?</h1><p>Practise everyday French in ten short questions.</p></div>
+ game.innerHTML=`<div class="hero"><small>French practice · A1–A2</small><h1 lang="fr">On y va ?</h1><p>Make everyday French automatic.</p></div>
  <label><small>Choose a situation</small><select>${topics.map((t,j)=>`<option value="${j}">${t}</option>`).join('')}</select></label>
- <div class="grid">${modes.map((m,j)=>`<button class="mode" ${j===3&&!stats.miss.length?'disabled':''}><small>0${j+1} ↗</small>${m}<em>${hints[j]}${j===3?' ('+stats.miss.length+' total)':''}</em></button>`).join('')}</div>`
+ <div id="practice"></div><small>Quick games</small><div class="grid">${modes.map((m,j)=>`<button class="mode" ${j===3&&!stats.miss.length?'disabled':''}><small>0${j+1} ↗</small>${m}<em>${hints[j]}${j===3?' ('+stats.miss.length+' total)':''}</em></button>`).join('')}</div>`
  $('select').value=topic
  $('select').onchange=e=>topic=+e.target.value
- document.querySelectorAll('.mode').forEach((b,j)=>b.onclick=()=>start(j))
+ mountPractice()
+ document.querySelectorAll('.grid .mode').forEach((b,j)=>b.onclick=()=>start(j))
 }
 function start(j,pool){
  mode=j
@@ -84,7 +85,7 @@ function finish(){
  $('#home').onclick=home
 }
 $('#stats').onclick=()=>{
- $('#report').innerHTML=`<h2>My progress</h2><p>${stats.right} correct out of ${stats.total} attempts</p><small>For review · ${stats.miss.length}</small>${stats.miss.map(id=>`<p><b>${phrases[id].fr}</b><br>${phrases[id].en}</p>`).join('')}<p>Progress stays in this browser.</p>`
+ $('#report').innerHTML=`<h2>My progress</h2><p>${stats.right} correct out of ${stats.total} attempts</p><p>${practiceSummary()}</p><small>For review · ${stats.miss.length}</small>${stats.miss.map(id=>`<p><b>${phrases[id].fr}</b><br>${phrases[id].en}</p>`).join('')}<p>Progress stays in this browser.</p>`
  $('dialog').showModal()
 }
 $('#close').onclick=()=>$('dialog').close()

@@ -34,3 +34,7 @@ dialog{width:min(94%,500px);color:inherit}
 dialog::backdrop{background:#13284977}
 #close{float:right}
 @media(max-width:550px){header{margin:14px 0 24px}.mode{padding:14px;font-size:21px}.hero:after{font-size:135px;bottom:-40px}.grid{gap:8px}.hero>*{max-width:84%}}
+#practice{display:grid;gap:12px;margin:12px 0 26px}
+#practice button{border-left:5px solid #204bcc}
+#practice #conjugate{border-color:#e4b7a3;border-left-color:#eb5939}
+#result button,#task>button,#more{margin:5px 0}
