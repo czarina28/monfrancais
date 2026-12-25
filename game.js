@@ -12,6 +12,31 @@ const shuffle=a=>{
  return a
 }
 const norm=s=>s.toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?]/g,'').replace(/[’']/g,"'").trim().replace(/\s+/g,' ')
+let muted=false
+try{muted=localStorage.monFrMuted==='1'}catch{}
+const toggle=document.createElement('button')
+toggle.type='button'
+$('header').style.flexWrap='wrap'
+$('header strong').style.marginRight='auto'
+$('#stats').before(toggle)
+function syncSound(){
+ toggle.textContent=muted?'Sound off':'Sound on'
+ if($('#play')){
+  $('#play').disabled=$('#slow').disabled=muted
+  $('#audioMsg').textContent=muted&&$('#dictation')?'Turn sound on to listen, or reveal the answer.':''
+ }
+ const dictation=document.querySelectorAll('.grid .mode')[2]
+ if(dictation){
+  dictation.disabled=muted
+  dictation.querySelector('em').textContent=muted?'Turn sound on for dictation':hints[2]
+ }
+}
+toggle.onclick=()=>{
+ muted=!muted
+ if(muted)window.speechSynthesis?.cancel()
+ try{localStorage.monFrMuted=muted?'1':'0'}catch{}
+ syncSound()
+}
 function home(){
  window.speechSynthesis?.cancel()
  game.innerHTML=`<div class="hero"><small>French practice · A1–A2</small><h1 lang="fr">On y va ?</h1><p>Make everyday French automatic.</p></div>
@@ -21,6 +46,7 @@ function home(){
  $('select').onchange=e=>topic=+e.target.value
  mountPractice()
  document.querySelectorAll('.grid .mode').forEach((b,j)=>b.onclick=()=>start(j))
+ syncSound()
 }
 function start(j,pool){
  mode=j
@@ -30,7 +56,8 @@ function start(j,pool){
  draw()
 }
 function sound(p){
- const warn=()=>$('#audioMsg')&&($('#audioMsg').textContent='French audio unavailable. Use Reveal to see the sentence.')
+ if(muted){syncSound();return}
+ const warn=()=>!muted&&$('#audioMsg')&&($('#audioMsg').textContent='French audio unavailable. Use Reveal to see the sentence.')
  if(!window.speechSynthesis)return warn()
  speechSynthesis.cancel()
  const u=new SpeechSynthesisUtterance(p.fr)
@@ -44,7 +71,7 @@ function draw(){
  game.innerHTML=`<div class="row"><button id="back">← Home</button><small>${modes[mode]}</small><b>${i+1} / ${deck.length}</b></div>
  <progress max="${deck.length}" value="${i}"></progress>
  <section><small>${topics[1+Math.floor(p.id/10)]}</small>
- <h2 lang="${build||listen?'en':'fr'}">${build?p.en:listen?'What do you hear?':p.gap}</h2>
+ <h2 ${listen?'id="dictation"':''} lang="${build||listen?'en':'fr'}">${build?p.en:listen?'What do you hear?':p.gap}</h2>
  ${build||listen?'':'<p>'+p.en+'</p>'}
  <div class="row"><button id="play">▶ Listen</button><label><input style="width:auto" type="checkbox" id="slow"> Slow</label></div><div id="audioMsg" role="status"></div>
  <form><input aria-label="French answer" lang="fr" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="${build?'Tap the words below':listen?'Type the sentence':'Type the missing word'}" ${build?'readonly':''}>
@@ -65,6 +92,7 @@ function draw(){
  }else input.focus()
  $('form').onsubmit=e=>{e.preventDefault();if(input.value.trim())grade(norm(input.value)===norm(build||listen?p.fr:p.word))}
  $('#show').onclick=()=>grade(false)
+ syncSound()
  if(listen)sound(p)
  function grade(ok){
  stats.total++
